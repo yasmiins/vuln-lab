@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Search — VulnBlog{% endblock %}
+{% block content %}
+<h1>Search</h1>
+<div class="search-bar">
+    <form method="GET">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search posts...">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+{% if error %}
+<div class="card" style="border-color: #e74c3c;">
+    <strong>Database error:</strong> {{ error }}
+</div>
+{% endif %}
+
+{% if query %}
+    {% if results %}
+        <p style="margin-bottom:16px; color:#555;">{{ results|length }} result(s) for "<strong>{{ query }}</strong>"</p>
+        {% for post in results %}
+        <div class="card">
+            <h2><a href="/post/{{ post.id }}">{{ post.title }}</a></h2>
+            <div class="meta">by {{ post.username }}</div>
+            <p>{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No results for "<strong>{{ query }}</strong>".</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

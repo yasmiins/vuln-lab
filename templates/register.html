@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register — VulnBlog{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 400px; margin: 0 auto;">
+    <h1>Register</h1>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    <form method="POST">
+        <label>Username</label><br>
+        <input type="text" name="username" required>
+        <label>Email</label><br>
+        <input type="email" name="email" required>
+        <label>Password</label><br>
+        <input type="password" name="password" required>
+        <button type="submit">Create Account</button>
+    </form>
+    <p style="margin-top:14px; font-size:13px;">Already have an account? <a href="/login">Login</a></p>
+</div>
+{% endblock %}

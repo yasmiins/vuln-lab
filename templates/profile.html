@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ user.username }}'s Profile — VulnBlog{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>{{ user.username }}</h1>
+    <div class="meta">Role: {{ user.role }}</div>
+    <p style="margin: 10px 0;">{{ user.bio }}</p>
+    <!-- Intentional IDOR: email exposed with no ownership check -->
+    <p style="font-size:13px; color:#555;">Email: {{ user.email }}</p>
+</div>
+
+<h2 style="margin-bottom:14px;">Posts by {{ user.username }}</h2>
+{% for post in posts %}
+<div class="card">
+    <a href="{{ url_for('view_post', post_id=post.id) }}">{{ post.title }}</a>
+    <div class="meta">{{ post.created_at }}</div>
+</div>
+{% else %}
+<p>No posts yet.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}VulnBlog{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Georgia, serif; background: #f5f5f0; color: #222; }
+        nav {
+            background: #1a1a2e;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        nav a { color: #e0e0e0; text-decoration: none; font-size: 14px; }
+        nav a:hover { color: #fff; }
+        nav .brand { font-size: 18px; font-weight: bold; color: #fff; margin-right: auto; }
+        .container { max-width: 860px; margin: 40px auto; padding: 0 20px; }
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        h1 { font-size: 28px; margin-bottom: 16px; }
+        h2 { font-size: 20px; margin-bottom: 10px; }
+        a { color: #1a1a2e; }
+        .meta { color: #777; font-size: 13px; margin-bottom: 12px; }
+        input, textarea {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        button, .btn {
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        button:hover, .btn:hover { background: #2d2d5e; }
+        .error { color: #c0392b; font-size: 14px; margin-bottom: 12px; }
+        .search-bar { display: flex; gap: 8px; margin-bottom: 24px; }
+        .search-bar form { display: flex; gap: 8px; width: 100%; }
+        .search-bar input { margin: 0; }
+    </style>
+</head>
+<body>
+<nav>
+    <a class="brand" href="/">VulnBlog</a>
+    <a href="/search">Search</a>
+    {% if session.username %}
+        <a href="/new-post">New Post</a>
+        <a href="{{ url_for('profile', user_id=session.user_id) }}">{{ session.username }}</a>
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+    {% endif %}
+</nav>
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

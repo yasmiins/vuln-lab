@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — VulnBlog{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>{{ post.title }}</h1>
+    <div class="meta">
+        by <a href="{{ url_for('profile', user_id=post.author_id) }}">{{ post.username }}</a>
+        &middot; {{ post.created_at }}
+    </div>
+    <!-- Intentional XSS: content rendered as raw HTML -->
+    <div>{{ safe_content }}</div>
+</div>
+<a href="/">&larr; Back to posts</a>
+{% endblock %}
